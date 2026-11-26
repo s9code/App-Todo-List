@@ -1,47 +1,66 @@
 // IMPORTACIONES
 import "./styles.css";
-import { crearTarea, modificarPrioridad } from "./todo.js";
-import { crearProyecto } from "./projects.js";
+import { crearTarea, modificarPrioridad, borrarTareaDeProyecto } from "./todo.js";
+import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto } from "./projects.js";
 
-// CREAR ELEMENTOS DE UNA TAREA
+
+
+// CREACIÓN DE DATOS DE PRUEBA
+// --------------------------
+// Tareas
 const tareaUno = crearTarea("libro", "Cioran", "20.20.1999", "alta");
 const tareaDos = crearTarea("Comprar", "Comida", "20.20.1999", "alta");
 const tareaTres = crearTarea("Comprar", "Juego", "20.20.1999", "alta");
 const tareaCuatro = crearTarea("Almanaque", "Juego", "20.20.1999", "alta");
 
-// MODIFICAR PRIORIDAD DE UNA TAREA
+// Almacenar proyectos
+const proyectos = [];
 
-modificarPrioridad(tareaUno, "baja");
-
-// CREAR UN PROYECTO
+// Proyectos
 const proyectoPrincipal = crearProyecto("Proyecto Principal");
-const proyectoSecundario = crearProyecto("Proyecto Secundario");
+const proyectoSecundario = crearProyecto("Proyecto Segundo");
+const proyectoTercero = crearProyecto("Proyecto Tercero");
+// --------------------------
 
-// AGREGAR TAREAS A PROYECTOS
-function agregarTareaAproyecto(proyecto, tarea) {
-    proyecto.tareas.push(tarea);
-}
 
+// ASIGNACIÓN DE TAREAS A PROYECTOS
+// --------------------------
+
+// Agregar proyectos al array proyectos
+proyectos.push(proyectoPrincipal);
+proyectos.push(proyectoSecundario);
+proyectos.push(proyectoTercero);
+
+// Agregar tareas a proyectos
 agregarTareaAproyecto(proyectoPrincipal, tareaUno);
 agregarTareaAproyecto(proyectoPrincipal, tareaCuatro);
 agregarTareaAproyecto(proyectoSecundario, tareaDos);
 agregarTareaAproyecto(proyectoSecundario, tareaTres);
-
-// BORRAR TAREAS DE PROYECTOS
-    // primero buscar el nombre de la tarea
-    // luego borrarla
-function borrarTareaDeProyecto(proyecto, nombre) {
-   const posicion = proyecto.tareas.findIndex(buscar => buscar.titulo === nombre);
-
-   if (posicion !== -1) {
-    proyecto.tareas.splice(posicion, 1)
-   };
-}
-
-borrarTareaDeProyecto(proyectoPrincipal, "Almanaque");
+// --------------------------
 
 
+// MODIFICACIONES DE PRUEBA
+// --------------------------
 
-// SALIDA A CONSOLA
-console.log(proyectoPrincipal);
-console.log(proyectoSecundario);
+// Modificar nombre de un proyecto
+modificarProyecto(proyectoPrincipal, "Proyecto General");
+
+// Modificar prioridad de una tarea
+modificarPrioridad(tareaTres, "baja");
+// --------------------------
+
+
+// ELIMINACIONES DE PRUEBA
+// --------------------------
+
+// Borrar un proyecto
+borrarProyecto(proyectos, proyectoTercero.id);
+
+// Borrar tareas de un proyecto
+borrarTareaDeProyecto(proyectoPrincipal, tareaUno.id);
+// --------------------------
+
+
+// RESULTADO
+console.log(proyectos)
+// --------------------------
