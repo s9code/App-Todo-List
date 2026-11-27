@@ -1,11 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>App Todo List</title>
 </head>
 <body>
-    
+
+    <form action="" id="formulario-tarea">
+
+        <div class="titulo">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" placeholder="Ingresa un título..." required>
+        </div>
+
+        <div class="descripcion">
+            <label for="descripcion">Descripción:</label>
+            <input type="text" id="descripcion" placeholder="Ingresa una descripción..." required>
+        </div>
+
+        <div class="fecha">
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" placeholder="Ingresa una fecha..." required>
+        </div>
+
+        <div class="prioridad">
+            <p>Prioridad</p>
+            <div>
+                <input type="radio" id="prioridad-baja" name="prioridad" value="baja" required>
+                <label for="prioridad-baja">Baja</label>
+            </div>
+
+            <div>
+                <input type="radio" id="prioridad-alta" name="prioridad" value="alta" required>
+                <label for="prioridad-alta">alta</label>
+            </div>
+
+        </div>
+
+        <div class="boton-enviar">
+            <button type="submit">Enviar</button>
+        </div>
+
+    </form>
+
+    <h1 class="mostrarTitulo"></h1>
+    <p class="mostrarDescripcion"></p>
+
 </body>
 </html>
