@@ -1,4 +1,5 @@
 import { crearTarea } from "./todo.js";
+import { proyectoPrincipal } from "./index.js";
 
 const formulario = document.querySelector("#formulario-tarea");
 
@@ -14,6 +15,16 @@ formulario.addEventListener("submit", (e) => {
     console.log(crearTarea(titulo.value, descripcion.value, fecha.value, prioridad.value));
 })
 
+export function configurarProyecto(proyecto) {
 
+
+    formulario.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+
+    console.log(proyecto.name);
+    })
+
+}
 
 

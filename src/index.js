@@ -16,7 +16,7 @@ const tareaCuatro = crearTarea("Almanaque", "Juego", "20.20.1999", "alta");
 const proyectos = [];
 
 // Proyectos
-const proyectoPrincipal = crearProyecto("Proyecto Principal");
+export const proyectoPrincipal = crearProyecto("Proyecto Principal");
 const proyectoSecundario = crearProyecto("Proyecto Segundo");
 const proyectoTercero = crearProyecto("Proyecto Tercero");
 // --------------------------
