@@ -1,6 +1,6 @@
 // IMPORTACIONES
 import "./styles.css";
-import "./dom.js"
+import { configurarFormulario } from "./dom.js";
 import { crearTarea, modificarPrioridad, borrarTareaDeProyecto } from "./todo.js";
 import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto } from "./projects.js";
 
@@ -16,25 +16,30 @@ const tareaCuatro = crearTarea("Almanaque", "Juego", "20.20.1999", "alta");
 const proyectos = [];
 
 // Proyectos
-export const proyectoPrincipal = crearProyecto("Proyecto Principal");
-const proyectoSecundario = crearProyecto("Proyecto Segundo");
-const proyectoTercero = crearProyecto("Proyecto Tercero");
+const proyectoPrincipal = crearProyecto("Proyecto Principal");
+
+//const proyectoSecundario = crearProyecto("Proyecto Segundo");
+//const proyectoTercero = crearProyecto("Proyecto Tercero");
 // --------------------------
 
+// Importa la funcion desde dom.js y añade el proyecto principal
+configurarFormulario(proyectoPrincipal);
 
 // ASIGNACIÓN DE TAREAS A PROYECTOS
 // --------------------------
 
 // Agregar proyectos al array proyectos
-proyectos.push(proyectoPrincipal);
-proyectos.push(proyectoSecundario);
-proyectos.push(proyectoTercero);
+
+//proyectos.push(proyectoPrincipal);
+//proyectos.push(proyectoSecundario);
+//proyectos.push(proyectoTercero);
 
 // Agregar tareas a proyectos
-agregarTareaAproyecto(proyectoPrincipal, tareaUno);
-agregarTareaAproyecto(proyectoPrincipal, tareaCuatro);
-agregarTareaAproyecto(proyectoSecundario, tareaDos);
-agregarTareaAproyecto(proyectoSecundario, tareaTres);
+
+//agregarTareaAproyecto(proyectoPrincipal, tareaUno);
+//agregarTareaAproyecto(proyectoPrincipal, tareaCuatro);
+//agregarTareaAproyecto(proyectoSecundario, tareaDos);
+//agregarTareaAproyecto(proyectoSecundario, tareaTres);
 // --------------------------
 
 
@@ -42,10 +47,12 @@ agregarTareaAproyecto(proyectoSecundario, tareaTres);
 // --------------------------
 
 // Modificar nombre de un proyecto
-modificarProyecto(proyectoPrincipal, "Proyecto General");
+
+//modificarProyecto(proyectoPrincipal, "Proyecto General");
 
 // Modificar prioridad de una tarea
-modificarPrioridad(tareaTres, "baja");
+
+//modificarPrioridad(tareaTres, "baja");
 // --------------------------
 
 
@@ -53,10 +60,12 @@ modificarPrioridad(tareaTres, "baja");
 // --------------------------
 
 // Borrar un proyecto
-borrarProyecto(proyectos, proyectoTercero.id);
+
+//borrarProyecto(proyectos, proyectoTercero.id);
 
 // Borrar tareas de un proyecto
-borrarTareaDeProyecto(proyectoPrincipal, tareaUno.id);
+
+//borrarTareaDeProyecto(proyectoPrincipal, tareaUno.id);
 // --------------------------
 
 

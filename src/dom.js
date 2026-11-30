@@ -1,30 +1,52 @@
 import { crearTarea } from "./todo.js";
-import { proyectoPrincipal } from "./index.js";
+import { agregarTareaAproyecto } from "./projects.js";
 
-const formulario = document.querySelector("#formulario-tarea");
+const contenedorPrincipal = document.querySelector(".proyecto-principal");
 
-const titulo = document.querySelector("#titulo");
-const descripcion = document.querySelector("#descripcion");
-const fecha = document.querySelector("#fecha");
+export function configurarFormulario(proyecto) {
 
-formulario.addEventListener("submit", (e) => {
-    e.preventDefault();
+    const formulario = document.querySelector("#formulario-tarea");
 
-    const prioridad = document.querySelector('input[name="prioridad"]:checked');
-
-    console.log(crearTarea(titulo.value, descripcion.value, fecha.value, prioridad.value));
-})
-
-export function configurarProyecto(proyecto) {
-
+    const titulo = document.querySelector("#titulo");
+    const descripcion = document.querySelector("#descripcion");
+    const fecha = document.querySelector("#fecha");
 
     formulario.addEventListener("submit", (e) => {
-    e.preventDefault();
+        e.preventDefault();
+
+        const prioridad = document.querySelector('input[name="prioridad"]:checked');
+
+        const nuevaTarea = crearTarea(titulo.value, descripcion.value, fecha.value, prioridad.value);
+
+        agregarTareaAproyecto(proyecto, nuevaTarea);
+
+        console.log(proyecto);
+
+        const contenedorTarea = document.createElement("div");
+        contenedorPrincipal.appendChild(contenedorTarea);
+
+        const tituloTarea = document.createElement("h2");
+        contenedorTarea.appendChild(tituloTarea);
+        tituloTarea.textContent = `titulo: ${nuevaTarea.titulo}`;
+
+        const descripcionTarea = document.createElement("p");
+        contenedorTarea.appendChild(descripcionTarea);
+        descripcionTarea.textContent = `Descripcion: ${nuevaTarea.descripcion}`;
+
+        const fechaTarea = document.createElement("p");
+        contenedorTarea.appendChild(fechaTarea);
+        fechaTarea.textContent = `Fecha: ${nuevaTarea.fecha}`;
+
+        const prioridadTarea = document.createElement("p");
+        contenedorTarea.appendChild(prioridadTarea);
+        prioridadTarea.textContent = `Prioridad: ${nuevaTarea.prioridad}`;
 
 
-    console.log(proyecto.name);
+
     })
 
+    const tituloProyecto = document.createElement("h1");
+        contenedorPrincipal.appendChild(tituloProyecto);
+        tituloProyecto.textContent = proyecto.nombre;
 }
-
 
