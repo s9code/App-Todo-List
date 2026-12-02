@@ -1,15 +1,20 @@
 import { crearTarea } from "./todo.js";
+import { borrarTareaDeProyecto, modificarTarea } from "./todo.js";
 import { agregarTareaAproyecto } from "./projects.js";
 
 const contenedorPrincipal = document.querySelector(".proyecto-principal");
 
+// Se encanrga de gestionar la creacion de tareas
 export function configurarFormulario(proyecto) {
 
     const formulario = document.querySelector("#formulario-tarea");
-
     const titulo = document.querySelector("#titulo");
     const descripcion = document.querySelector("#descripcion");
     const fecha = document.querySelector("#fecha");
+
+    const tituloProyecto = document.createElement("h1");
+    contenedorPrincipal.appendChild(tituloProyecto);
+    tituloProyecto.textContent = proyecto.nombre;
 
     formulario.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -17,10 +22,6 @@ export function configurarFormulario(proyecto) {
         const prioridad = document.querySelector('input[name="prioridad"]:checked');
 
         const nuevaTarea = crearTarea(titulo.value, descripcion.value, fecha.value, prioridad.value);
-
-        agregarTareaAproyecto(proyecto, nuevaTarea);
-
-        console.log(proyecto);
 
         const contenedorTarea = document.createElement("div");
         contenedorPrincipal.appendChild(contenedorTarea);
@@ -41,12 +42,21 @@ export function configurarFormulario(proyecto) {
         contenedorTarea.appendChild(prioridadTarea);
         prioridadTarea.textContent = `Prioridad: ${nuevaTarea.prioridad}`;
 
+        const botonEliminar = document.createElement("button");
+        contenedorTarea.appendChild(botonEliminar);
+        botonEliminar.textContent = "Eliminar";
 
+        botonEliminar.addEventListener("click", () => {
+            borrarTareaDeProyecto(proyecto, nuevaTarea.id);
+            contenedorTarea.remove();
+            
+        })
 
+        agregarTareaAproyecto(proyecto, nuevaTarea);
+
+        console.log(proyecto);
+        
     })
-
-    const tituloProyecto = document.createElement("h1");
-        contenedorPrincipal.appendChild(tituloProyecto);
-        tituloProyecto.textContent = proyecto.nombre;
 }
+
 
