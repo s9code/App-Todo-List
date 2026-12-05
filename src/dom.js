@@ -52,10 +52,18 @@ export function configurarFormulario(proyecto) {
             
         })
 
+        const botonEditar = document.createElement("button");
+        contenedorTarea.appendChild(botonEditar);
+        botonEditar.textContent = "Editar Tarea";
+
+        botonEditar.addEventListener("click", () => {
+            const elementoEditado = document.createElement("input")
+            tituloTarea.replaceWith(elementoEditado);
+            elementoEditado.value = nuevaTarea.titulo; 
+        })
+
         agregarTareaAproyecto(proyecto, nuevaTarea);
 
-        console.log(proyecto);
-        
     })
 }
 
