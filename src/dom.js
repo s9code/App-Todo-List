@@ -57,9 +57,36 @@ export function configurarFormulario(proyecto) {
         botonEditar.textContent = "Editar Tarea";
 
         botonEditar.addEventListener("click", () => {
-            const elementoEditado = document.createElement("input")
-            tituloTarea.replaceWith(elementoEditado);
-            elementoEditado.value = nuevaTarea.titulo; 
+            const tituloEditado = document.createElement("input");
+            tituloEditado.type = "text";
+            tituloTarea.replaceWith(tituloEditado);
+            tituloEditado.value = nuevaTarea.titulo;
+
+            const descripcionEditado = document.createElement("input");
+            descripcionEditado.type = "text";
+            descripcionTarea.replaceWith(descripcionEditado);
+            descripcionEditado.value = nuevaTarea.descripcion;
+
+            const fechaEditado = document.createElement("input");
+            fechaEditado.type = "date";
+            fechaTarea.replaceWith(fechaEditado);
+            fechaEditado.value = nuevaTarea.fecha;
+
+            const prioridadEditado = document.createElement("input");
+            prioridadEditado.type = "radio";
+            prioridadTarea.replaceWith(prioridadEditado);
+            prioridadEditado.value = nuevaTarea.prioridad;
+
+            const botonGuardar = document.createElement("button");
+            contenedorTarea.appendChild(botonGuardar);
+            botonGuardar.textContent = "Guardar";
+
+            const botonCancelar = document.createElement("button");
+            contenedorTarea.appendChild(botonCancelar);
+            botonCancelar.textContent = "Cancelar";
+
+            botonEliminar.style.display = 'none';
+            botonEditar.style.display = 'none';
         })
 
         agregarTareaAproyecto(proyecto, nuevaTarea);
