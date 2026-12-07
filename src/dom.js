@@ -26,25 +26,33 @@ export function configurarFormulario(proyecto) {
         const contenedorTarea = document.createElement("div");
         contenedorPrincipal.appendChild(contenedorTarea);
 
-        const tituloTarea = document.createElement("h2");
-        contenedorTarea.appendChild(tituloTarea);
+        const contenedorContenido = document.createElement("div");
+        contenedorTarea.appendChild(contenedorContenido);
+
+        const contenedorBotones = document.createElement("div");
+        contenedorTarea.appendChild(contenedorBotones);
+
+        let tituloTarea = document.createElement("h2");
+        contenedorContenido.appendChild(tituloTarea);
         tituloTarea.textContent = `titulo: ${nuevaTarea.titulo}`;
 
-        const descripcionTarea = document.createElement("p");
-        contenedorTarea.appendChild(descripcionTarea);
-        descripcionTarea.textContent = `Descripcion: ${nuevaTarea.descripcion}`;
+        let descripcionTarea = document.createElement("p");
+        contenedorContenido.appendChild(descripcionTarea);
+        descripcionTarea.textContent = `Descripción: ${nuevaTarea.descripcion}`;
 
-        const fechaTarea = document.createElement("p");
-        contenedorTarea.appendChild(fechaTarea);
+        let fechaTarea = document.createElement("p");
+        contenedorContenido.appendChild(fechaTarea);
         fechaTarea.textContent = `Fecha: ${nuevaTarea.fecha}`;
 
-        const prioridadTarea = document.createElement("p");
-        contenedorTarea.appendChild(prioridadTarea);
+        let prioridadTarea = document.createElement("p");
+        contenedorContenido.appendChild(prioridadTarea);
         prioridadTarea.textContent = `Prioridad: ${nuevaTarea.prioridad}`;
 
+        // BOTON ELIMINAR-------------
+
         const botonEliminar = document.createElement("button");
-        contenedorTarea.appendChild(botonEliminar);
-        botonEliminar.textContent = "Eliminar";
+        contenedorBotones.appendChild(botonEliminar);
+        botonEliminar.textContent = "Eliminar Tarea";
 
         botonEliminar.addEventListener("click", () => {
             borrarTareaDeProyecto(proyecto, nuevaTarea.id);
@@ -52,43 +60,175 @@ export function configurarFormulario(proyecto) {
             
         })
 
+        // BOTON EDITAR -------------
+
         const botonEditar = document.createElement("button");
-        contenedorTarea.appendChild(botonEditar);
+        contenedorBotones.appendChild(botonEditar);
         botonEditar.textContent = "Editar Tarea";
 
         botonEditar.addEventListener("click", () => {
+
+            // TITULO -------------------------------------------
+            
+            const contenedorTituloEditado = document.createElement("div");
+            contenedorContenido.appendChild(contenedorTituloEditado);
+
             const tituloEditado = document.createElement("input");
             tituloEditado.type = "text";
             tituloTarea.replaceWith(tituloEditado);
             tituloEditado.value = nuevaTarea.titulo;
+
+            contenedorTituloEditado.appendChild(tituloEditado);
+
+            // DESCRIPCION -------------------------------------------
+
+            const contenedorDescripcionEditado = document.createElement("div");
+            contenedorContenido.appendChild(contenedorDescripcionEditado);
 
             const descripcionEditado = document.createElement("input");
             descripcionEditado.type = "text";
             descripcionTarea.replaceWith(descripcionEditado);
             descripcionEditado.value = nuevaTarea.descripcion;
 
+            contenedorDescripcionEditado.appendChild(descripcionEditado);
+
+            // FECHA -------------------------------------------
+
+            const contenedorFechaEditado = document.createElement("div");
+            contenedorContenido.appendChild(contenedorFechaEditado);
+
             const fechaEditado = document.createElement("input");
             fechaEditado.type = "date";
             fechaTarea.replaceWith(fechaEditado);
             fechaEditado.value = nuevaTarea.fecha;
 
-            const prioridadEditado = document.createElement("input");
-            prioridadEditado.type = "radio";
-            prioridadTarea.replaceWith(prioridadEditado);
-            prioridadEditado.value = nuevaTarea.prioridad;
+            contenedorFechaEditado.appendChild(fechaEditado);
+
+            // PRIORIDAD -------------------------------------------
+
+            const contenedorPrioridadEditado = document.createElement("div")
+
+            // ---------------
+
+            const contenedorPrioridadBajaEditado = document.createElement("div");
+
+            const labelPrioridadBajaEditado = document.createElement("label");
+            labelPrioridadBajaEditado.htmlFor = "prioridad-baja";
+            labelPrioridadBajaEditado.textContent = "Prioridad baja";
+
+            const prioridadBajaEditado = document.createElement("input");
+            prioridadBajaEditado.type = "radio";
+            prioridadBajaEditado.id = "prioridad-baja";
+            prioridadBajaEditado.name = "prioridad";
+            prioridadBajaEditado.value = "baja";
+
+            contenedorPrioridadEditado.appendChild(contenedorPrioridadBajaEditado);
+            contenedorPrioridadBajaEditado.appendChild(prioridadBajaEditado);
+            contenedorPrioridadBajaEditado.appendChild(labelPrioridadBajaEditado);
+
+            // ---------------
+
+            const contenedorPrioridadAltaEditado = document.createElement("div");
+
+            const labelPrioridadAltaEditado = document.createElement("label");
+            labelPrioridadAltaEditado.htmlFor = "prioridad-alta";
+            labelPrioridadAltaEditado.textContent = "Prioridad alta";
+
+            const prioridadAltaEditado = document.createElement("input");
+            prioridadAltaEditado.type = "radio";
+            prioridadAltaEditado.id = "prioridad-alta"
+            prioridadAltaEditado.name = "prioridad"
+            prioridadAltaEditado.value = "alta";
+
+            contenedorPrioridadEditado.appendChild(contenedorPrioridadAltaEditado);
+            contenedorPrioridadAltaEditado.appendChild(prioridadAltaEditado);
+            contenedorPrioridadAltaEditado.appendChild(labelPrioridadAltaEditado);
+            
+            // ---------------
+
+            if (nuevaTarea.prioridad === "baja") {
+                prioridadBajaEditado.checked = true;
+            } else {
+                prioridadAltaEditado.checked = true;
+            }
+
+            // ---------------
+
+            prioridadTarea.replaceWith(contenedorPrioridadEditado);
+
+            contenedorContenido.appendChild(contenedorPrioridadEditado);
+
+            // BOTON GUARDAR -------------------------------------------
 
             const botonGuardar = document.createElement("button");
-            contenedorTarea.appendChild(botonGuardar);
             botonGuardar.textContent = "Guardar";
 
+            contenedorBotones.appendChild(botonGuardar);
+
+            botonGuardar.addEventListener("click", () => {
+
+                const prioridadSeleccionada = contenedorTarea.querySelector('input[name="prioridad"]:checked');
+
+                modificarTarea(nuevaTarea, tituloEditado.value, descripcionEditado.value, fechaEditado.value, prioridadSeleccionada.value);
+
+                // TITULO -------------------------------------------
+            
+                const tituloModificado = document.createElement("h2");
+                tituloModificado.textContent = `titulo: ${nuevaTarea.titulo}`;
+                tituloEditado.replaceWith(tituloModificado);
+                tituloTarea = tituloModificado;
+
+                const descripcionModificado = document.createElement("p");
+                descripcionModificado.textContent = `Descripción: ${nuevaTarea.descripcion}`;
+                descripcionEditado.replaceWith(descripcionModificado);
+                descripcionTarea = descripcionModificado;
+                
+                const fechaModificado = document.createElement("p");
+                fechaModificado.textContent = `Fecha: ${nuevaTarea.fecha}`;
+                fechaEditado.replaceWith(fechaModificado);
+                fechaTarea = fechaModificado;
+
+                const prioridadModificado = document.createElement("p");
+                prioridadModificado.textContent = `Prioridad: ${nuevaTarea.prioridad}`;
+                contenedorPrioridadEditado.replaceWith(prioridadModificado);
+                prioridadTarea = prioridadModificado;
+
+                botonEliminar.style.display = "block";
+                botonEditar.style.display = "block";
+
+                botonGuardar.style.display = "none";
+                botonCancelar.style.display = "none";
+                
+            })
+
+            // BOTON CANCELAR -------------------------------------------
+
             const botonCancelar = document.createElement("button");
-            contenedorTarea.appendChild(botonCancelar);
             botonCancelar.textContent = "Cancelar";
 
-            botonEliminar.style.display = 'none';
-            botonEditar.style.display = 'none';
-        })
+            contenedorBotones.appendChild(botonCancelar);
 
+            botonCancelar.addEventListener("click", () => {
+
+                tituloEditado.replaceWith(tituloTarea);
+                descripcionEditado.replaceWith(descripcionTarea);
+                fechaEditado.replaceWith(fechaTarea);
+                contenedorPrioridadEditado.replaceWith(prioridadTarea);
+
+                botonEliminar.style.display = "block";
+                botonEditar.style.display = "block";
+
+                botonGuardar.style.display = "none";
+                botonCancelar.style.display = "none";
+                
+            })
+
+            // -------------------------------------------
+
+            botonEliminar.style.display = "none";
+            botonEditar.style.display = "none";
+            
+        })
         agregarTareaAproyecto(proyecto, nuevaTarea);
 
     })
