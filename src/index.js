@@ -1,7 +1,7 @@
 // IMPORTACIONES
 import "./styles.css";
 import { configurarFormulario } from "./dom.js";
-import { crearTarea, modificarPrioridad, borrarTareaDeProyecto } from "./todo.js";
+import { crearTarea, borrarTareaDeProyecto } from "./todo.js";
 import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto } from "./projects.js";
 
 // CREACIÓN DE DATOS DE PRUEBA

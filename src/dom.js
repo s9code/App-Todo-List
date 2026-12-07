@@ -113,12 +113,12 @@ export function configurarFormulario(proyecto) {
             const contenedorPrioridadBajaEditado = document.createElement("div");
 
             const labelPrioridadBajaEditado = document.createElement("label");
-            labelPrioridadBajaEditado.htmlFor = "prioridad-baja";
+            labelPrioridadBajaEditado.htmlFor = `prioridad-baja-${nuevaTarea.id}`;
             labelPrioridadBajaEditado.textContent = "Prioridad baja";
 
             const prioridadBajaEditado = document.createElement("input");
             prioridadBajaEditado.type = "radio";
-            prioridadBajaEditado.id = "prioridad-baja";
+            prioridadBajaEditado.id = `prioridad-baja-${nuevaTarea.id}`;
             prioridadBajaEditado.name = "prioridad";
             prioridadBajaEditado.value = "baja";
 
@@ -131,12 +131,12 @@ export function configurarFormulario(proyecto) {
             const contenedorPrioridadAltaEditado = document.createElement("div");
 
             const labelPrioridadAltaEditado = document.createElement("label");
-            labelPrioridadAltaEditado.htmlFor = "prioridad-alta";
+            labelPrioridadAltaEditado.htmlFor = `prioridad-alta-${nuevaTarea.id}`;
             labelPrioridadAltaEditado.textContent = "Prioridad alta";
 
             const prioridadAltaEditado = document.createElement("input");
             prioridadAltaEditado.type = "radio";
-            prioridadAltaEditado.id = "prioridad-alta"
+            prioridadAltaEditado.id = `prioridad-alta-${nuevaTarea.id}`;
             prioridadAltaEditado.name = "prioridad"
             prioridadAltaEditado.value = "alta";
 

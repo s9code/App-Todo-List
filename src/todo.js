@@ -10,11 +10,6 @@ export function crearTarea(titulo, descripcion, fecha, prioridad) {
      };
 }
 
-// MODIFICAR UNA PROPIEDAD DE LA TAREA
-export function modificarPrioridad(tarea, nuevaPrioridad) {
-    tarea.prioridad = nuevaPrioridad;
-}
-
 export function modificarTarea(tarea, nuevoTitulo, nuevaDescripcion, nuevaFecha, nuevaPrioridad) {
     tarea.titulo = nuevoTitulo;
     tarea.descripcion = nuevaDescripcion;
