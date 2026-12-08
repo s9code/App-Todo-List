@@ -18,6 +18,11 @@ const proyectos = [];
 // Proyectos
 const proyectoPrincipal = crearProyecto("Proyecto Principal");
 
+proyectos.push(proyectoPrincipal);
+
+configurarFormulario(proyectoPrincipal);
+
+
 //const proyectoSecundario = crearProyecto("Proyecto Segundo");
 //const proyectoTercero = crearProyecto("Proyecto Tercero");
 // --------------------------

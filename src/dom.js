@@ -229,7 +229,8 @@ export function configurarFormulario(proyecto) {
             botonEditar.style.display = "none";
             
         })
-        agregarTareaAproyecto(proyecto, nuevaTarea);
+        
+        return agregarTareaAproyecto(proyecto, nuevaTarea);
 
     })
 }
