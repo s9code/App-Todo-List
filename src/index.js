@@ -25,6 +25,7 @@ const proyectoPrincipal = crearProyecto("Proyecto Principal");
 // Importa la funcion desde dom.js y añade el proyecto principal
 configurarFormulario(proyectoPrincipal);
 
+
 // ASIGNACIÓN DE TAREAS A PROYECTOS
 // --------------------------
 
