@@ -1,8 +1,9 @@
 import { crearTarea } from "./todo.js";
 import { borrarTareaDeProyecto, modificarTarea } from "./todo.js";
-import { agregarTareaAproyecto } from "./projects.js";
+import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto } from "./projects.js";
 
 const contenedorPrincipal = document.querySelector(".proyecto-principal");
+const contenedorProyectos = document.querySelector(".contenedor-proyectos");
 
 // Se encanrga de gestionar la creacion de tareas
 export function configurarFormulario(proyecto) {
@@ -231,6 +232,43 @@ export function configurarFormulario(proyecto) {
         })
         
         return agregarTareaAproyecto(proyecto, nuevaTarea);
+
+    })
+}
+
+// Se encanrga de gestionar la creacion de Proyectos
+export function configurarFormularioProyectos(proyectos) {
+    
+    const formularioProyecto = document.querySelector("#formulario-proyectos");
+    const nombreDelProyecto = document.querySelector("#nombre-proyecto");
+  
+    contenedorProyectos.appendChild(formularioProyecto);
+    
+    formularioProyecto.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const elementoProyectos = crearProyecto(nombreDelProyecto.value);
+
+        const contenedorContenido = document.createElement("div");
+        contenedorProyectos.appendChild(contenedorContenido);
+
+        const contenedorBotones = document.createElement("div");
+        contenedorProyectos.appendChild(contenedorBotones);
+
+        const titulo = document.createElement("h2");
+        contenedorContenido.appendChild(titulo);
+        titulo.textContent = elementoProyectos.nombre;
+
+        proyectos.push(elementoProyectos);
+
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar Proyecto";
+        contenedorBotones.appendChild(botonEliminar);
+
+        const botonEditar = document.createElement("button");
+        contenedorBotones.appendChild(botonEditar);
+        botonEditar.textContent = "Editar Proyecto";
+
 
     })
 }
