@@ -249,11 +249,14 @@ export function configurarFormularioProyectos(proyectos) {
 
         const elementoProyectos = crearProyecto(nombreDelProyecto.value);
 
+        const contenedorElementos = document.createElement("div");
+        contenedorProyectos.appendChild(contenedorElementos);
+
         const contenedorContenido = document.createElement("div");
-        contenedorProyectos.appendChild(contenedorContenido);
+        contenedorElementos.appendChild(contenedorContenido);
 
         const contenedorBotones = document.createElement("div");
-        contenedorProyectos.appendChild(contenedorBotones);
+        contenedorElementos.appendChild(contenedorBotones);
 
         const titulo = document.createElement("h2");
         contenedorContenido.appendChild(titulo);
@@ -261,14 +264,81 @@ export function configurarFormularioProyectos(proyectos) {
 
         proyectos.push(elementoProyectos);
 
+        // BOTON ELIMINAR-------------
+
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar Proyecto";
-        contenedorBotones.appendChild(botonEliminar);
+        contenedorElementos.appendChild(botonEliminar);
+
+        botonEliminar.addEventListener("click", () => {
+            borrarProyecto(proyectos, elementoProyectos.id);
+            contenedorElementos.remove();
+            
+        })
+
+        // BOTON EDITAR-------------
 
         const botonEditar = document.createElement("button");
         contenedorBotones.appendChild(botonEditar);
         botonEditar.textContent = "Editar Proyecto";
 
+        botonEditar.addEventListener("click", () => {
 
+            // NOMBRE DEL PROYECTO -------------------------------------------
+
+            const proyectoEditado = document.createElement("input");
+            proyectoEditado.type = "text";
+            titulo.replaceWith(proyectoEditado);
+            proyectoEditado.value = elementoProyectos.nombre;
+
+            //contenedorProyectoEditado.appendChild(proyectoEditado);
+
+            // BOTON GUARDAR -------------------------------------------
+
+            const botonGuardar = document.createElement("button");
+            botonGuardar.textContent = "Guardar";
+
+            contenedorBotones.appendChild(botonGuardar);
+
+            botonGuardar.addEventListener("click", () => {
+
+                modificarProyecto(elementoProyectos, proyectoEditado.value);
+
+                // NOMBRE DEL PROYECTO -------------------------------------------
+            
+                const proyectoModificado = titulo;
+                proyectoModificado.textContent = elementoProyectos.nombre;
+                proyectoEditado.replaceWith(proyectoModificado);
+
+                botonEliminar.style.display = "block";
+                botonEditar.style.display = "block";
+
+                botonGuardar.style.display = "none";
+                botonCancelar.style.display = "none";
+                
+            })
+
+            const botonCancelar = document.createElement("button");
+            botonCancelar.textContent = "Cancelar";
+            contenedorBotones.appendChild(botonCancelar);
+
+            botonCancelar.addEventListener("click", () => {
+
+                proyectoEditado.replaceWith(titulo);
+
+                botonEliminar.style.display = "block";
+                botonEditar.style.display = "block";
+
+                botonGuardar.style.display = "none";
+                botonCancelar.style.display = "none";
+                
+            })
+
+            // -------------------------------------------
+
+            botonEliminar.style.display = "none";
+            botonEditar.style.display = "none";
+        })
     })
+
 }
