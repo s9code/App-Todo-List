@@ -9,14 +9,6 @@ const botonTareas = document.querySelector("#boton-tarea");
 const modalTareas = document.querySelector("#dialogTareas");
 const cancelButton = document.getElementById("cancel");
 
-    botonTareas.addEventListener("click", () => {
-        modalTareas.showModal();
-    })
-
-    cancelButton.addEventListener("click", function () {
-        modalTareas.close();
-    });
-
 // Se encanrga de gestionar la creacion de tareas
 export function configurarFormulario(proyecto) {
 
@@ -29,6 +21,15 @@ export function configurarFormulario(proyecto) {
     contenedorPrincipal.appendChild(tituloProyecto);
     tituloProyecto.textContent = proyecto.nombre;
 
+        botonTareas.addEventListener("click", () => {
+        proyectoActivo = proyecto;
+        modalTareas.showModal();
+        console.log(proyectoActivo);
+    })
+
+        cancelButton.addEventListener("click", function () {
+        modalTareas.close();
+    });
     // FORMULARIO TAREAS
 
     formulario.addEventListener("submit", (e) => {
@@ -249,7 +250,7 @@ export function configurarFormulario(proyecto) {
             
         })
         
-        return agregarTareaAproyecto(proyecto, nuevaTarea);
+        return agregarTareaAproyecto(proyectoActivo, nuevaTarea);
 
     })
 }
@@ -294,7 +295,11 @@ export function configurarFormularioProyectos(proyectos) {
         contenedorBotones.appendChild(botonTareas);
 
         botonTareas.addEventListener("click", () => {
+            proyectoActivo = elementoProyectos;
+            contenedorActivo = contenedorElementos;
             modalTareas.showModal();
+            console.log(proyectoActivo);
+            console.log(contenedorActivo);
         })
 
         // BOTON ELIMINAR-------------
@@ -377,3 +382,7 @@ export function configurarFormularioProyectos(proyectos) {
     })
 
 }
+
+let proyectoActivo = null;
+
+let contenedorActivo = null;
