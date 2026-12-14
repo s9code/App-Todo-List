@@ -6,7 +6,8 @@ export function crearTarea(titulo, descripcion, fecha, prioridad) {
         titulo,
         descripcion,
         fecha,
-        prioridad
+        prioridad,
+        completada: false
      };
 }
 
@@ -24,5 +25,10 @@ export function borrarTareaDeProyecto(proyecto, id) {
 
    if (posicion !== -1) {
     proyecto.tareas.splice(posicion, 1);
+
    };
+}
+
+export function modificarEstadoTarea(tarea) {
+    tarea.completada = !tarea.completada
 }

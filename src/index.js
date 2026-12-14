@@ -74,8 +74,3 @@ configurarFormularioProyectos(proyectos);
 
 //borrarTareaDeProyecto(proyectoPrincipal, tareaUno.id);
 // --------------------------
-
-
-// RESULTADO
-console.log(proyectos)
-// --------------------------

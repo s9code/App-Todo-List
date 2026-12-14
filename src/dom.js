@@ -1,5 +1,5 @@
 import { crearTarea } from "./todo.js";
-import { borrarTareaDeProyecto, modificarTarea } from "./todo.js";
+import { borrarTareaDeProyecto, modificarTarea, modificarEstadoTarea } from "./todo.js";
 import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto } from "./projects.js";
 
 const contenedorPrincipal = document.querySelector(".proyecto-principal");
@@ -21,15 +21,16 @@ export function configurarFormulario(proyecto) {
     contenedorPrincipal.appendChild(tituloProyecto);
     tituloProyecto.textContent = proyecto.nombre;
 
-        botonTareas.addEventListener("click", () => {
+    botonTareas.addEventListener("click", () => {
         proyectoActivo = proyecto;
+        contenedorActivo = contenedorPrincipal;
         modalTareas.showModal();
-        console.log(proyectoActivo);
     })
 
-        cancelButton.addEventListener("click", function () {
+    cancelButton.addEventListener("click", function () {
         modalTareas.close();
     });
+
     // FORMULARIO TAREAS
 
     formulario.addEventListener("submit", (e) => {
@@ -39,8 +40,10 @@ export function configurarFormulario(proyecto) {
 
         const nuevaTarea = crearTarea(titulo.value, descripcion.value, fecha.value, prioridad.value);
 
+        const proyectoDeLaTarea = proyectoActivo;
+
         const contenedorTarea = document.createElement("div");
-        contenedorPrincipal.appendChild(contenedorTarea);
+        contenedorActivo.appendChild(contenedorTarea);
 
         const contenedorContenido = document.createElement("div");
         contenedorTarea.appendChild(contenedorContenido);
@@ -68,6 +71,17 @@ export function configurarFormulario(proyecto) {
 
         modalTareas.close();
 
+        // CHECKBOX CAMBIAR ESTADO DE LA TAREA
+
+        const botonCheckBox = document.createElement("input");
+        botonCheckBox.type = "checkbox";
+        contenedorBotones.appendChild(botonCheckBox)
+
+        botonCheckBox.addEventListener("change", () => {
+            modificarEstadoTarea(nuevaTarea)
+            console.log(nuevaTarea.completada)
+        })
+
         // BOTON ELIMINAR-------------
 
         const botonEliminar = document.createElement("button");
@@ -75,7 +89,7 @@ export function configurarFormulario(proyecto) {
         botonEliminar.textContent = "Eliminar Tarea";
 
         botonEliminar.addEventListener("click", () => {
-            borrarTareaDeProyecto(proyecto, nuevaTarea.id);
+            borrarTareaDeProyecto(proyectoDeLaTarea, nuevaTarea.id);
             contenedorTarea.remove();
             
         })
@@ -250,7 +264,7 @@ export function configurarFormulario(proyecto) {
             
         })
         
-        return agregarTareaAproyecto(proyectoActivo, nuevaTarea);
+        return agregarTareaAproyecto(proyectoDeLaTarea, nuevaTarea);
 
     })
 }
@@ -298,8 +312,6 @@ export function configurarFormularioProyectos(proyectos) {
             proyectoActivo = elementoProyectos;
             contenedorActivo = contenedorElementos;
             modalTareas.showModal();
-            console.log(proyectoActivo);
-            console.log(contenedorActivo);
         })
 
         // BOTON ELIMINAR-------------
