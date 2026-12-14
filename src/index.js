@@ -4,17 +4,7 @@ import { configurarFormulario, configurarFormularioProyectos } from "./dom.js";
 import { crearTarea, borrarTareaDeProyecto } from "./todo.js";
 import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto } from "./projects.js";
 
-const botonTareas = document.querySelector("#boton-tarea");
-const modalTareas = document.querySelector("#dialogTareas");
-var cancelButton = document.getElementById("cancel");
 
-    botonTareas.addEventListener("click", () => {
-            modalTareas.showModal();
-    })
-
-    cancelButton.addEventListener("click", function () {
-      modalTareas.close();
-      });
       
 // CREACIÓN DE DATOS DE PRUEBA
 // --------------------------

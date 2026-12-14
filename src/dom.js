@@ -5,6 +5,18 @@ import { crearProyecto, agregarTareaAproyecto, modificarProyecto, borrarProyecto
 const contenedorPrincipal = document.querySelector(".proyecto-principal");
 const contenedorProyectos = document.querySelector(".contenedor-proyectos");
 
+const botonTareas = document.querySelector("#boton-tarea");
+const modalTareas = document.querySelector("#dialogTareas");
+const cancelButton = document.getElementById("cancel");
+
+    botonTareas.addEventListener("click", () => {
+        modalTareas.showModal();
+    })
+
+    cancelButton.addEventListener("click", function () {
+        modalTareas.close();
+    });
+
 // Se encanrga de gestionar la creacion de tareas
 export function configurarFormulario(proyecto) {
 
@@ -16,6 +28,8 @@ export function configurarFormulario(proyecto) {
     const tituloProyecto = document.createElement("h1");
     contenedorPrincipal.appendChild(tituloProyecto);
     tituloProyecto.textContent = proyecto.nombre;
+
+    // FORMULARIO TAREAS
 
     formulario.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -48,6 +62,10 @@ export function configurarFormulario(proyecto) {
         let prioridadTarea = document.createElement("p");
         contenedorContenido.appendChild(prioridadTarea);
         prioridadTarea.textContent = `Prioridad: ${nuevaTarea.prioridad}`;
+
+        formulario.reset();
+
+        modalTareas.close();
 
         // BOTON ELIMINAR-------------
 
@@ -236,6 +254,8 @@ export function configurarFormulario(proyecto) {
     })
 }
 
+// ----------------------------------------------------------------------------------------------
+
 // Se encanrga de gestionar la creacion de Proyectos
 export function configurarFormularioProyectos(proyectos) {
     
@@ -243,6 +263,8 @@ export function configurarFormularioProyectos(proyectos) {
     const nombreDelProyecto = document.querySelector("#nombre-proyecto");
   
     contenedorProyectos.appendChild(formularioProyecto);
+
+    // FORMULARIO DE PROYECTOS
     
     formularioProyecto.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -264,11 +286,22 @@ export function configurarFormularioProyectos(proyectos) {
 
         proyectos.push(elementoProyectos);
 
+        formularioProyecto.reset();
+
+        // BOTON MODAL----------------
+        const botonTareas = document.createElement("button");
+        botonTareas.textContent = "+";
+        contenedorBotones.appendChild(botonTareas);
+
+        botonTareas.addEventListener("click", () => {
+            modalTareas.showModal();
+        })
+
         // BOTON ELIMINAR-------------
 
         const botonEliminar = document.createElement("button");
         botonEliminar.textContent = "Eliminar Proyecto";
-        contenedorElementos.appendChild(botonEliminar);
+        contenedorBotones.appendChild(botonEliminar);
 
         botonEliminar.addEventListener("click", () => {
             borrarProyecto(proyectos, elementoProyectos.id);
@@ -317,6 +350,8 @@ export function configurarFormularioProyectos(proyectos) {
                 botonCancelar.style.display = "none";
                 
             })
+
+            // BOTON CANCELAR -------------------------------------------
 
             const botonCancelar = document.createElement("button");
             botonCancelar.textContent = "Cancelar";
