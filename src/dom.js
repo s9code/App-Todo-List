@@ -36,6 +36,18 @@ export function configurarFormulario(proyecto) {
     formulario.addEventListener("submit", (e) => {
         e.preventDefault();
 
+        if(titulo.value.trim() === "") {
+            titulo.setCustomValidity("No se permite crear nombres en blanco");
+            titulo.reportValidity();
+            return;
+        }
+
+        if(descripcion.value.trim() === "") {
+            descripcion.setCustomValidity("No se permite crear descripciones en blanco");
+            descripcion.reportValidity();
+            return;
+        }
+
         const prioridad = document.querySelector('input[name="prioridad"]:checked');
 
         const nuevaTarea = crearTarea(titulo.value, descripcion.value, fecha.value, prioridad.value);
@@ -201,6 +213,18 @@ export function configurarFormulario(proyecto) {
 
             botonGuardar.addEventListener("click", () => {
 
+                if(tituloEditado.value.trim() === "") {
+                    tituloEditado.setCustomValidity("No se permite crear nombres en blanco");
+                    tituloEditado.reportValidity();
+                    return;
+                }
+
+                if(descripcionEditado.value.trim() === "") {
+                    descripcionEditado.setCustomValidity("No se permite crear descripciones en blanco");
+                    descripcionEditado.reportValidity();
+                    return;
+                }
+
                 const prioridadSeleccionada = contenedorTarea.querySelector('input[name="prioridad"]:checked');
 
                 modificarTarea(nuevaTarea, tituloEditado.value, descripcionEditado.value, fechaEditado.value, prioridadSeleccionada.value);
@@ -261,12 +285,29 @@ export function configurarFormulario(proyecto) {
 
             botonEliminar.style.display = "none";
             botonEditar.style.display = "none";
+
+            tituloEditado.addEventListener("input", () => {
+                tituloEditado.setCustomValidity("");
+            })
+
+            descripcionEditado.addEventListener("input", () => {
+                descripcionEditado.setCustomValidity("");
+            })
             
         })
         
         return agregarTareaAproyecto(proyectoDeLaTarea, nuevaTarea);
 
     })
+
+    titulo.addEventListener("input", () => {
+        titulo.setCustomValidity("");
+    })
+
+    descripcion.addEventListener("input", () => {
+        descripcion.setCustomValidity("");
+    })
+
 }
 
 // ----------------------------------------------------------------------------------------------
@@ -276,7 +317,7 @@ export function configurarFormularioProyectos(proyectos) {
     
     const formularioProyecto = document.querySelector("#formulario-proyectos");
     const nombreDelProyecto = document.querySelector("#nombre-proyecto");
-  
+
     contenedorProyectos.appendChild(formularioProyecto);
 
     // FORMULARIO DE PROYECTOS
@@ -284,7 +325,13 @@ export function configurarFormularioProyectos(proyectos) {
     formularioProyecto.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const elementoProyectos = crearProyecto(nombreDelProyecto.value);
+        if(nombreDelProyecto.value.trim() === "") {
+            nombreDelProyecto.setCustomValidity("No se permite crear nombres en blanco");
+            nombreDelProyecto.reportValidity();
+            return;
+        }
+
+        const elementoProyectos = crearProyecto(nombreDelProyecto.value.trim());
 
         const contenedorElementos = document.createElement("div");
         contenedorProyectos.appendChild(contenedorElementos);
@@ -352,6 +399,12 @@ export function configurarFormularioProyectos(proyectos) {
 
             botonGuardar.addEventListener("click", () => {
 
+                if(proyectoEditado.value.trim() === "") {
+                    proyectoEditado.setCustomValidity("No se permite crear nombres en blanco");
+                    proyectoEditado.reportValidity();
+                    return;
+                }
+
                 modificarProyecto(elementoProyectos, proyectoEditado.value);
 
                 // NOMBRE DEL PROYECTO -------------------------------------------
@@ -390,7 +443,16 @@ export function configurarFormularioProyectos(proyectos) {
 
             botonEliminar.style.display = "none";
             botonEditar.style.display = "none";
+
+            proyectoEditado.addEventListener("input", () => {
+                proyectoEditado.setCustomValidity("");
+            })
         })
+
+    })
+
+    nombreDelProyecto.addEventListener("input", () => {
+        nombreDelProyecto.setCustomValidity("");
     })
 
 }
